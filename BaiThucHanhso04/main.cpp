@@ -6,10 +6,10 @@
 #include<climits>
 using namespace std;
 
-// Khung gio (tinh theo gio vao). De bai khong quy dinh, sua tai day neu giang vien cho khung khac.
-const int CAO_DIEM_SANG_TU = 7,  CAO_DIEM_SANG_DEN = 9;   // 7h - truoc 9h
-const int CAO_DIEM_CHIEU_TU = 17, CAO_DIEM_CHIEU_DEN = 19; // 17h - truoc 19h
-const int THAP_DIEM_TU = 22,     THAP_DIEM_DEN = 5;        // 22h - truoc 5h
+
+const int CAO_DIEM_SANG_TU = 7,  CAO_DIEM_SANG_DEN = 9;   
+const int CAO_DIEM_CHIEU_TU = 17, CAO_DIEM_CHIEU_DEN = 19; 
+const int THAP_DIEM_TU = 22,     THAP_DIEM_DEN = 5;        
 
 class Vehicle{
 protected:
@@ -17,7 +17,7 @@ protected:
     int entryTime;
     int parkingDuration;
 
-    // Cong thuc chung: lop con chi can truyen don gia
+
     double tinhTheoDonGia(double donGia) const{
         bool caoDiem = (entryTime >= CAO_DIEM_SANG_TU && entryTime < CAO_DIEM_SANG_DEN)
                     || (entryTime >= CAO_DIEM_CHIEU_TU && entryTime < CAO_DIEM_CHIEU_DEN);
@@ -57,7 +57,7 @@ public:
     virtual void display() const = 0;
     virtual string getType() const = 0;
 
-    // Can cho viec sao chep sau (deep copy) ParkingLot
+
     virtual Vehicle* clone() const = 0;
 };
 
@@ -242,7 +242,7 @@ public:
         capacity = newCapacity;
     }
 
-    // Thanh cong thi bai xe so huu con tro v va se tu delete
+
     bool addVehicle(Vehicle* v){
         if(!chua(v->getID())) return false;
 
@@ -288,7 +288,7 @@ public:
         }
     }
 
-    // In cac xe thuoc loai can tim, tra ve so xe tim duoc
+   
     int lietKeTheoLoai(const string& loai) const{
         int dem = 0;
 
@@ -303,7 +303,6 @@ public:
         return dem;
     }
 
-    // Cong don so xe va tong phi cua mot loai
     void congPhi(const string& loai, int& dem, double& tong) const{
         for(int i = 0; i < currentVehicleCount; i++){
             if(vehicles[i]->getType() == loai){
@@ -320,7 +319,7 @@ private:
     int currentLotCount;
     ParkingLot** parkingLots;
 
-    // Nhap so nguyen trong [min, max], nhap sai thi nhap lai
+   
     int nhapSo(const string& loiNhac, int min, int max) const{
         int x;
 
@@ -482,7 +481,7 @@ public:
 
         Vehicle* newVehicle = nullptr;
 
-        // Chi re nhanh khi khoi tao doi tuong
+
         if(loai == 1){
             int seats = nhapSo("Nhap so cho ngoi: ", 1, 100);
             newVehicle = new Car(ma_xe, gio, tg, seats);
